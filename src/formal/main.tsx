@@ -84,14 +84,6 @@ function Hero() {
           <strong>{profile.title}.</strong> {profile.positioning}
         </p>
       </div>
-      <ol className="pillars">
-        {skills.map(([name], i) => (
-          <li key={name}>
-            <span className="number">#0{i + 1}</span>
-            {name}
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
