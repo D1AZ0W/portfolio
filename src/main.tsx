@@ -442,6 +442,7 @@ function App() {
         <a href="#contact">Contact</a>
       </nav>
       <div className="header-actions">
+        <a className="formal-exit" href="/">Exit to Formal</a>
         <CV />
         <button
           className="menu"
@@ -531,6 +532,7 @@ function App() {
               <a className="game-logo" href="#welcome">
                 PORTFOLIO
               </a>
+              <a className="hud-button game-exit" href="/">Exit to Formal</a>
               <button
                 className="hud-button"
                 onClick={() => setMenu(!menu)}

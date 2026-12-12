@@ -55,6 +55,9 @@ export function Gallery({
             <small>{project.category}</small>
             <h2 id="gallery-title">{project.title}</h2>
           </div>
+          <a className="formal-exit" href={"/#work/" + project.id}>
+            View in Formal ↗
+          </a>
           <button onClick={close} aria-label="Close gallery">
             ✕
           </button>

@@ -2,26 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f6ef" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F8F8F6" />
     <meta
       name="description"
-      content="Step into Ansh Shrestha’s room and explore his software projects, skills, and experience in Kathmandu, Nepal."
+      content="Ansh Shrestha, full-stack software developer in Kathmandu. Selected web, mobile, and clinical software projects, experience, and contact."
     />
-    <meta property="og:title" content="Ansh Shrestha — Room portfolio" />
+    <meta property="og:title" content="Ansh Shrestha — Software Developer" />
     <meta
       property="og:description"
-      content="An interactive tour of my workspace and selected software projects."
+      content="Selected work and experience in full-stack software development."
     />
     <meta
       property="og:image"
-      content="https://anshshrestha.com.np/art/room.webp"
+      content="https://anshshrestha.com.np/art/formal-portrait.webp"
     />
-    <title>Ansh Shrestha — Room portfolio</title>
-    <link rel="icon" href="/key.svg" />
+    <title>Ansh Shrestha — Software Developer</title>
+    <script>
+      if (
+        /^#(welcome|room|skills|projects|experience|contact)(\/|$)/.test(
+          location.hash,
+        )
+      ) {
+        location.replace("/room/" + location.search + location.hash);
+      }
+      let preference;
+      try {
+        preference = localStorage.getItem("formal-theme");
+      } catch {}
+      const theme = ["light", "dark"].includes(preference)
+        ? preference
+        : matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content =
+        theme === "dark" ? "#09090B" : "#F8F8F6";
+    </script>
   </head>
-  <body style="margin: 0; background: #f8f6ef">
+  <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/formal/main.tsx"></script>
   </body>
 </html>

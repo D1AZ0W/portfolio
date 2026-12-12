@@ -2,6 +2,10 @@ import cv from "../Ansh_Shrestha_CV_Software_Developer.pdf?url";
 export { cv };
 export const profile = {
   name: "Ansh Shrestha",
+  title: "Full-stack software developer",
+  location: "Kathmandu, Nepal",
+  positioning: "I build web and mobile applications.",
+  bio: "I’m a full-stack software developer based in Kathmandu. My work spans web interfaces, backend APIs, and mobile apps, from expense settlement to bilingual clinical documentation.",
   email: "anshshrestha15@gmail.com",
   github: "https://github.com/D1AZ0W",
   linkedin: "https://www.linkedin.com/in/ansh-shrestha-4385ba195/",
@@ -36,6 +40,8 @@ export type Project = {
   id: string;
   title: string;
   category: string;
+  contribution: string;
+  year?: number;
   summary: string;
   detail: string;
   stack: string;
@@ -46,6 +52,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "swarnote",
+    contribution: "Clinical workflow & API",
     slides: [
       { image: "/work/swarnote.webp", caption: "Clinician workspace" },
       { image: "/work/swarnote-intake.webp", caption: "Patient intake" },
@@ -62,6 +69,8 @@ export const projects: Project[] = [
   },
   {
     id: "billdiv",
+    contribution: "Full-stack development",
+    year: 2026,
     slides: [
       { image: "/work/billdiv/01-landing.webp", caption: "Landing" },
       { image: "/work/billdiv/02-register.webp", caption: "Register" },
@@ -84,6 +93,8 @@ export const projects: Project[] = [
   },
   {
     id: "onlinecom",
+    contribution: "Frontend development",
+    year: 2026,
     slides: [
       { image: "/work/onlinecom/01-storefront.webp", caption: "Storefront" },
       {
@@ -110,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     id: "pokemon-versus",
+    contribution: "API integration",
     slides: [
       {
         image: "/work/pokemon-versus/01-versus-select.webp",
@@ -131,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     id: "helmet-detection",
+    contribution: "Detection pipeline",
     title: "HelmDetect",
     category: "Computer vision",
     summary: "A dashboard for reviewing helmet violations in traffic imagery.",
@@ -167,6 +180,8 @@ export const projects: Project[] = [
   },
   {
     id: "yatra",
+    contribution: "Mobile design & development",
+    year: 2026,
     title: "Yatra",
     category: "Hackathon \u00b7 transit app",
     summary:

@@ -823,3 +823,15 @@
   }
 }
 .chapter-0 .photo-print,.chapter-0 .opening{opacity:var(--portrait-opacity,1)}
+
+.game-exit {
+  margin-left: auto;
+}
+.formal-exit {
+  font: 0.8rem var(--mono);
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .hud-top { gap: 5px; }
+  .hud-top .game-exit { padding-inline: 6px; }
+}

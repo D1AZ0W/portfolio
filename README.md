@@ -1,25 +1,29 @@
-# Ansh Shrestha’s bedroom portfolio
+# Ansh Shrestha’s portfolio
 
-An interactive React and TypeScript portfolio built around Ansh’s procedural Three.js bedroom. Scroll to move through the room, open **Room map** to jump between objects, or choose **Read portfolio** from the map for the linear layout. Reduced-motion preferences and WebGL initialization failures open the reading layout automatically.
+The formal developer portfolio opens at `/`. Its **3D Room ↗** link opens the existing interactive bedroom at `/room/`. Each view has its own Vite HTML entry. The formal page loads independently of the room’s styles, artwork, Three.js scene, and animation. **Exit to Formal** returns to the homepage.
 
 ## Local development
 
-Use Node 22.12 or later and npm. Run these commands from the project root.
+Use Node 22.12 or later and npm. Run the following commands from the repository root.
 
 - `npm ci` installs the locked dependencies.
-- `npm run dev` serves the site at the local URL printed by Vite, normally http://localhost:5173. The tour opens at Ansh’s closed bedroom door.
+- `npm run dev` serves the formal homepage at the address printed by Vite, normally http://localhost:5173. Open `/room/` on the same server to start at the bedroom door.
 - `npm run check` type-checks the React application.
-- `npm run build` checks types and produces the static site in `dist/`.
-- `npm run preview` serves the production build locally.
+- `npm run build` checks types and builds both HTML entries into `dist/`.
+- `npm run preview` serves the production build locally at the address printed by Vite, normally http://localhost:4173.
+
+## Deployment
+
+Use Node 22.12 or later. Install with `npm ci`, build with `npm run build`, and publish `dist/` at the domain root.
+
+Serve `dist/index.html` at `/` and `dist/room/index.html` at `/room/`. A static host with directory indexes can serve both routes without an SPA fallback. After publishing, open both URLs directly and check that the legacy bookmark `/#projects/billdiv` opens the BillDiv gallery in the room.
 
 ## Editing
 
-The application starts in `src/main.tsx`. Edit project summaries, skills, links, and work history in `src/data.ts`. The root CV PDF is bundled as the downloadable résumé. Room furniture and procedural materials live in `src/room/geometry.js`. Camera poses, lighting interactions, and hit testing live in `src/room/scene.js`.
-
-Scroll at the PC to move through each project, or use the project arrows. Click the monitor to expand its gallery and zoom into an image, or tap **Copy email** on the laptop display. The clipboard presents one work-history page per role.
-
-Project images live in `public/work/`. The introduction uses the original `me.jpeg` photograph. Captured room stills live in `public/art/`. The supplied room HTML and portrait photograph are the source references.
+- **Formal portfolio:** `index.html` initializes the theme before first paint. Edit the layout in `src/formal/main.tsx` and the responsive styles and color tokens in `src/formal/formal.css`. The local Geist and IBM Plex Mono fonts come from Fontsource. The photographic cutout is `public/art/formal-portrait.webp`, cut directly from `me.jpg`.
+- **Shared content:** edit projects, contributions, confirmed years, experience, skills, and profile links in `src/data.ts`. Put project screenshots in `public/work/`. The résumé links to the bundled root CV PDF.
+- **Animated room:** `room/index.html` loads `src/main.tsx`. Scene code lives in `src/room/`, with room styles in `src/style.css` and `src/game.css`. Open **Room map** to jump between objects or choose **Read portfolio** for the linear layout. Reduced motion and WebGL failures open that reading layout automatically.
 
 ## Verification
 
-Check the door and closet in both scroll directions, open and dismiss a project using the keyboard, and visit `/#projects/billdiv` directly. Test the CV download, narrow touch layout, reading mode, and reduced motion before publishing. Deploy the contents of `dist/` at the site root.
+Check the formal portrait, project rows, contact links, and keyboard focus on desktop and mobile in both themes. Toggle the theme, reload, and enter and exit the room. On a cold formal visit, inspect the network panel for room-only downloads. Test the room door, chapter navigation, project gallery, reading fallback, and an existing project bookmark before publishing.
