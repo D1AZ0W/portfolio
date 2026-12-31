@@ -90,11 +90,30 @@ function Hero() {
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   const fragment = "#work/" + project.id;
-  const [{ open, animate }, setDisclosure] = useState(() => ({
+  const [{ open: expanded, animate }, setDisclosure] = useState(() => ({
     open: location.hash === fragment,
     animate: false,
   }));
   const heading = useRef<HTMLButtonElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const [previewing, setPreviewing] = useState(false);
+  const open = expanded || previewing;
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  useEffect(() => {
+    if (!previewing) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape" || document.querySelector("dialog[open]"))
+        return;
+      if (heading.current?.closest("article")?.contains(document.activeElement))
+        heading.current.focus({ preventScroll: true });
+      setPreviewing(false);
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [previewing]);
 
   useEffect(() => {
     function revealLinkedProject() {
@@ -109,13 +128,68 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   }, [fragment]);
 
   function toggleProject(event: MouseEvent<HTMLButtonElement>) {
-    setDisclosure({ open: !open, animate: !open && event.detail > 0 });
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = undefined;
+    setPreviewing(false);
+    setClosing(open && event.detail > 0);
+    setDisclosure({ open: !open, animate: event.detail > 0 });
     if (!open || location.hash === fragment) {
       history.replaceState(history.state, "", open ? "#work" : fragment);
     }
   }
   return (
-    <article className="project">
+    <article
+      className="project"
+      onPointerMove={(event) => {
+        // A collapsing panel can move other rows under a stationary pointer.
+        if (
+          event.pointerType !== "mouse" ||
+          open ||
+          hoverTimer.current ||
+          !matchMedia("(hover: hover) and (pointer: fine)").matches
+        )
+          return;
+        hoverTimer.current = window.setTimeout(() => setPreviewing(true), 150);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        window.clearTimeout(hoverTimer.current);
+        hoverTimer.current = undefined;
+        const row = event.currentTarget;
+        if (
+          !previewing ||
+          row.querySelector("dialog[open], .case :focus-visible")
+        )
+          return;
+
+        // Keep the next heading under the pointer as this preview shrinks.
+        if (
+          event.relatedTarget instanceof Element &&
+          event.relatedTarget.closest(".project") &&
+          event.clientY >= row.getBoundingClientRect().bottom - 1
+        ) {
+          const panel = document.getElementById(project.id)!;
+          let height = panel.clientHeight;
+          const observer = new ResizeObserver(() => {
+            const next = panel.clientHeight;
+            if (next > height) return observer.disconnect();
+            window.scrollBy(0, next - height);
+            height = next;
+            if (!height) observer.disconnect();
+          });
+          observer.observe(panel);
+        }
+        setClosing(true);
+        setPreviewing(false);
+      }}
+      onBlur={(event) => {
+        if (
+          !event.currentTarget.contains(event.relatedTarget) &&
+          !event.currentTarget.matches(":hover")
+        )
+          setPreviewing(false);
+      }}
+    >
       <h3>
         <button
           className="project-row"
@@ -136,21 +210,33 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           </span>
         </button>
       </h3>
-      <div id={project.id} hidden={!open}>
-        {open && (
-          <div className="case" data-animate={animate || undefined}>
-            <div>
-              <h4>{project.summary}</h4>
-              <p>{project.detail}</p>
-              <div className="links">
-                <a href={"/room/#projects/" + project.id}>View in 3D Room ↗</a>
-                <a href={project.repo}>Source code ↗</a>
-                {project.live && <a href={project.live}>Live project ↗</a>}
+      <div
+        id={project.id}
+        className="project-panel"
+        inert={!open}
+        data-animate={previewing || closing || animate || undefined}
+        onTransitionEnd={(event) => {
+          if (event.propertyName === "opacity") setClosing(false);
+        }}
+      >
+        <div>
+          {(open || closing) && (
+            <div className="case">
+              <div>
+                <h4>{project.summary}</h4>
+                <p>{project.detail}</p>
+                <div className="links">
+                  <a href={"/room/#projects/" + project.id}>
+                    View in 3D Room ↗
+                  </a>
+                  <a href={project.repo}>Source code ↗</a>
+                  {project.live && <a href={project.live}>Live project ↗</a>}
+                </div>
               </div>
+              <ProjectScreens project={project} />
             </div>
-            <ProjectScreens project={project} />
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </article>
   );

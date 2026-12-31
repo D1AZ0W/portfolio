@@ -268,15 +268,23 @@ h2 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 28px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .case[data-animate] {
-    animation: case-reveal 240ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
+.project-panel {
+  display: grid;
+  grid-template-rows: 1fr;
 }
-@keyframes case-reveal {
-  from {
-    opacity: 0.75;
-    transform: translateY(6px);
+.project-panel > div {
+  overflow: hidden;
+}
+.project-panel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.project-panel[data-animate] {
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-panel[data-animate] {
+    transition-property: grid-template-rows, opacity;
   }
 }
 .case p,
